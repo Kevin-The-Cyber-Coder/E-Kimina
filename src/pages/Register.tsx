@@ -13,6 +13,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Badge } from "@/components/ui/badge";
 import ekiminaLogo from "@/assets/ekimina-logo.png";
 import { usePageSeo } from "@/hooks/usePageSeo";
+import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
 
 type PlanKey = "starter" | "growth";
 
@@ -323,6 +324,17 @@ const Register = () => {
                 <Link to="/privacy" className="text-primary hover:underline">{t('auth.privacyPolicy')}</Link>
               </p>
             </form>
+
+            <div className="relative my-6">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t border-border" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-card px-2 text-muted-foreground">{t('auth.orContinueWith')}</span>
+              </div>
+            </div>
+
+            <GoogleSignInButton disabled={isLoading} />
 
             <div className="mt-6 text-center">
               <p className="text-sm text-muted-foreground">

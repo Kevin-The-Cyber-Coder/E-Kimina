@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/EmptyState";
+import { DashboardSkeleton } from "@/components/DashboardSkeleton";
 import { 
   Wallet, 
   Users, 
@@ -50,9 +51,7 @@ const Dashboard = () => {
   if (loading) {
     return (
       <DashboardLayout role="admin">
-        <div className="flex items-center justify-center min-h-[50vh]">
-          <Loader2 className="w-8 h-8 animate-spin text-primary" />
-        </div>
+        <DashboardSkeleton statCount={4} showChart showLists />
       </DashboardLayout>
     );
   }

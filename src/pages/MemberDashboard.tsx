@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { EmptyState } from "@/components/EmptyState";
+import { DashboardSkeleton } from "@/components/DashboardSkeleton";
 import { 
   Wallet, TrendingUp, Calendar, Bell, Clock, CheckCircle2, Loader2, FileText, HandCoins
 } from "lucide-react";
@@ -25,7 +26,11 @@ const MemberDashboard = () => {
   const formatCurrency = (amount: number) => new Intl.NumberFormat('en-RW').format(amount);
 
   if (loading) {
-    return (<DashboardLayout role="member"><div className="flex items-center justify-center min-h-[50vh]"><Loader2 className="w-8 h-8 animate-spin text-primary" /></div></DashboardLayout>);
+    return (
+      <DashboardLayout role="member">
+        <DashboardSkeleton statCount={3} showChart showLists />
+      </DashboardLayout>
+    );
   }
 
   const loanProgress = stats.activeLoan ? ((stats.activeLoan.totalPayable - stats.activeLoan.remaining) / stats.activeLoan.totalPayable) * 100 : 0;

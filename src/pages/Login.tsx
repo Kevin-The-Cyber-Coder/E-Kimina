@@ -12,6 +12,9 @@ import { useTranslation } from "react-i18next";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import ekiminaLogo from "@/assets/ekimina-logo.png";
 import { usePageSeo } from "@/hooks/usePageSeo";
+import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
 const Login = () => {
   const { t } = useTranslation();
@@ -26,8 +29,10 @@ const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [resending, setResending] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
-  
+  const { toast } = useToast();
+
   const { signIn, user, loading, isSuperAdmin, isGroupAdmin, groupMembership, groupMembershipLoaded, rolesLoaded } = useAuth();
   const navigate = useNavigate();
 
@@ -87,6 +92,25 @@ const Login = () => {
       } else {
         navigate('/member', { replace: true });
       }
+    }
+  };
+
+  const handleResendVerification = async () => {
+    if (!email || !email.includes("@")) {
+      toast({ title: t("auth.enterEmailFirst"), variant: "destructive" });
+      return;
+    }
+    setResending(true);
+    const { error } = await supabase.auth.resend({
+      type: "signup",
+      email,
+      options: { emailRedirectTo: `${window.location.origin}/` },
+    });
+    setResending(false);
+    if (error) {
+      toast({ title: t("auth.resendVerificationError"), description: error.message, variant: "destructive" });
+    } else {
+      toast({ title: t("auth.resendVerificationSent") });
     }
   };
 
@@ -202,6 +226,29 @@ const Login = () => {
                 )}
               </Button>
             </form>
+
+            <div className="relative my-6">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t border-border" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-card px-2 text-muted-foreground">{t('auth.orContinueWith')}</span>
+              </div>
+            </div>
+
+            <GoogleSignInButton disabled={isLoading} />
+
+            <div className="mt-4 text-center text-sm text-muted-foreground">
+              {t('auth.resendVerificationPrompt')}{" "}
+              <button
+                type="button"
+                onClick={handleResendVerification}
+                disabled={resending}
+                className="text-primary font-medium hover:underline disabled:opacity-50"
+              >
+                {resending ? <Loader2 className="w-3 h-3 inline animate-spin" /> : t('auth.resendVerification')}
+              </button>
+            </div>
 
             <div className="mt-6 text-center">
               <p className="text-sm text-muted-foreground">

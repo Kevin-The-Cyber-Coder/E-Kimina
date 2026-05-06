@@ -28,6 +28,7 @@ import { useTranslation } from "react-i18next";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { NotificationDropdown } from "@/components/layout/NotificationDropdown";
 import { UserSearchCommand } from "@/components/layout/UserSearchCommand";
+import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { useNotifications } from "@/hooks/useNotifications";
 import ekiminaLogo from "@/assets/ekimina-logo.png";
 
@@ -228,10 +229,13 @@ export function DashboardLayout({ children, role }: DashboardLayoutProps) {
         </header>
 
         {/* Page Content */}
-        <main className="p-4 sm:p-6 lg:p-8">
+        <main className="p-4 sm:p-6 lg:p-8 pb-24 lg:pb-8">
           {children}
         </main>
       </div>
+
+      {/* Mobile Bottom Navigation */}
+      <MobileBottomNav role={role} />
     </div>
   );
 }
